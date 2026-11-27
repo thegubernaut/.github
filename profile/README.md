@@ -1,6 +1,17 @@
-# Gubernaut
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thegubernaut/gubernaut/main/.github/assets/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/thegubernaut/gubernaut/main/.github/assets/logo-light.svg" alt="" width="72" height="72">
+  </picture>
+</p>
 
-**A runtime control layer for AI agents. It stops a runaway loop before the next call is billed.**
+<h1 align="center">Gubernaut</h1>
+
+<p align="center"><b>A runtime control layer for AI agents. It stops a runaway loop before the next call is billed.</b></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/thegubernaut/gubernaut/main/.github/assets/stop-demo.gif" width="760" alt="A terminal runs the demo. With nothing watching, 25 tries of the same request are all billed. With Gubernaut, 3 are billed and the 4th is stopped; tries 4 to 25 never reach the model.">
+</p>
 
 [![Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-000000)](https://www.apache.org/licenses/LICENSE-2.0)
 [![arXiv 2607.24339](https://img.shields.io/badge/arXiv-2607.24339-000000)](https://arxiv.org/abs/2607.24339)
@@ -31,6 +42,8 @@ flowchart LR
 | **Gubernaut Tiller** | A local proxy that speaks the OpenAI API. It stops a looping call itself. | `pip install gubernaut-sdk` | [thegubernaut/tiller](https://github.com/thegubernaut/tiller) |
 | **Gubernaut Keel** | A library inside the program. It decides; the program does the stopping. | `npm install @gubernaut/core` · `cargo add gubernaut-core` | [thegubernaut/keel](https://github.com/thegubernaut/keel) |
 | ElizaOS plugin | A client of Tiller. It does nothing without the proxy running. | `npm install @gubernaut/plugin-gcc` | [thegubernaut/gubernaut](https://github.com/thegubernaut/gubernaut) |
+
+**See the stop first**, no API key: `git clone https://github.com/thegubernaut/gubernaut && cd gubernaut && pip install gubernaut-sdk && python examples/hard_stop_demo.py`.
 
 **Start Tiller, then point the client at it.** Both lines are needed: nothing listens on port 8000
 until the proxy is running.
