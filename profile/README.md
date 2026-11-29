@@ -7,7 +7,8 @@
 
 <h1 align="center">Gubernaut</h1>
 
-<p align="center"><b>A runtime control layer for AI agents. It stops a runaway loop before the next call is billed.</b></p>
+<p align="center"><b>A governor for agentic systems.</b></p>
+<p align="center">Today it stops AI agents stuck in a loop before the next call is billed.</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/thegubernaut/gubernaut/main/.github/assets/stop-demo.gif" width="760" alt="A terminal runs the demo. With nothing watching, 25 tries of the same request are all billed. With Gubernaut, 3 are billed and the 4th is stopped; tries 4 to 25 never reach the model.">
@@ -18,10 +19,15 @@
 [![DOI 10.5281/zenodo.21303518](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21303518-000000)](https://doi.org/10.5281/zenodo.21303518)
 [![gubernaut.com](https://img.shields.io/badge/site-gubernaut.com-000000)](https://gubernaut.com)
 
-An agent stuck in a loop keeps paying for turns that make no progress. Gubernaut's deterministic
-controller reads three numbers about each turn (**intensity, valence, repetition**), never the
-words, and decides the posture: carry on, hold back, or stop. Tiller, the proxy, works those
-numbers out locally from the messages the agent sends. Same input, same decision, every run.
+An agent stuck in a loop keeps paying for turns that make no progress. The steam engine got
+a governor in 1788, and AI agents need one too. Gubernaut is that governor, built by one
+engineer. Before each call its deterministic controller decides: carry on, change course,
+or stop. It reads three numbers about each turn (**intensity, valence, repetition**), never
+the words. Tiller, the proxy, works those numbers out locally from the messages the agent
+sends. Same input, same decision, every run.
+
+From software, to money, to machines. Only software is released; money and machines are a
+direction, not products.
 
 ---
 
