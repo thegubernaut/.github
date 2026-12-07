@@ -8,10 +8,10 @@
 <h1 align="center">Gubernaut</h1>
 
 <p align="center"><b>A governor for agentic systems.</b></p>
-<p align="center">Today it stops AI agents stuck in a loop before the next call is billed.</p>
+<p align="center">Today, when an AI agent sends the same request again word for word, it stops it at the fourth try. Tries 1 to 3 are still sent and billed.</p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thegubernaut/gubernaut/main/.github/assets/stop-demo.gif" width="760" alt="A terminal runs the demo. With nothing watching, 25 tries of the same request are all billed. With Gubernaut, 3 are billed and the 4th is stopped; tries 4 to 25 never reach the model.">
+  <img src="https://raw.githubusercontent.com/thegubernaut/gubernaut/main/.github/assets/stop-demo.gif" width="760" alt="A terminal runs the no-key demo against a stand-in model. With nothing watching, all 25 tries of the same request reach the model. Through Tiller, 3 reach it and the 4th is stopped; tries 4 to 25 never reach the model.">
 </p>
 
 [![Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-000000)](https://www.apache.org/licenses/LICENSE-2.0)
@@ -21,8 +21,8 @@
 
 An agent stuck in a loop keeps paying for turns that make no progress. The steam engine got
 a governor in 1788, and AI agents need one too. Gubernaut is that governor, built by one
-engineer. Before each call its deterministic controller decides: carry on, change course,
-or stop. It reads three numbers about each turn (**intensity, valence, repetition**), never
+engineer. Before each call its deterministic controller decides: send it on, add an instruction
+to break the loop, or stop it. It reads three numbers about each turn (**intensity, valence, repetition**), never
 the words. Tiller, the proxy, works those numbers out locally from the messages the agent
 sends. Same input, same decision, every run.
 
@@ -37,7 +37,7 @@ direction, not products.
 flowchart LR
   A["Your agent<br/>(OpenAI SDK, LangChain,<br/>LlamaIndex, AutoGen, ElizaOS)"] -->|"chat request"| T["Gubernaut Tiller<br/>local proxy, :8000"]
   T -->|"governed call"| U["The model you already use"]
-  T -. "a looping call is stopped here<br/>and never billed" .-> A
+  T -. "the 4th word-for-word repeat<br/>is stopped here, never sent" .-> A
   subgraph Keel["Gubernaut Keel: the same decision, in-process"]
     K["@gubernaut/core · gubernaut-core"] --> P["posture: DEFAULT · INHIBIT · REGROUND"]
   end
@@ -45,7 +45,7 @@ flowchart LR
 
 | | What it is | Install | Code |
 |---|---|---|---|
-| **Gubernaut Tiller** | A local proxy that speaks the OpenAI API. It stops a looping call itself. | `pip install gubernaut-sdk` | [thegubernaut/tiller](https://github.com/thegubernaut/tiller) |
+| **Gubernaut Tiller** | A local proxy for the OpenAI chat completions route only; the Responses API gets a 403. It stops a request repeated word for word at its fourth try, itself. | `pip install gubernaut-sdk` | [thegubernaut/tiller](https://github.com/thegubernaut/tiller) |
 | **Gubernaut Keel** | A library inside the program. It decides; the program does the stopping. | `npm install @gubernaut/core` · `cargo add gubernaut-core` | [thegubernaut/keel](https://github.com/thegubernaut/keel) |
 | ElizaOS plugin | A client of Tiller. It does nothing without the proxy running. | `npm install @gubernaut/plugin-gcc` | [thegubernaut/gubernaut](https://github.com/thegubernaut/gubernaut) |
 
@@ -95,7 +95,7 @@ the reply reads text by necessity, and its compliance is measured, not assumed.
 | [**Gubernaut_Validation**](https://github.com/thegubernaut/Gubernaut_Validation) | The paper's evidence: transcripts, judge panels, the sealed matrices, and the scripts that recompute the headline. The data is sealed by SHA-256 and timestamped |
 
 **The paper:** *Gubernaut: A Deterministic Homeostatic Controller for Affect-Regulated LLM
-Agents, Validated Across Independent Model Families.* [arXiv 2607.24339](https://arxiv.org/abs/2607.24339) ·
+Agents, Validated Across Independent Model Families.* A preprint, not peer reviewed. [arXiv 2607.24339](https://arxiv.org/abs/2607.24339) ·
 [DOI 10.5281/zenodo.21303518](https://doi.org/10.5281/zenodo.21303518) (the concept DOI, which
 always resolves to the latest version) · [PDF](https://gubernaut.com/paper/gubernaut_whitepaper.pdf)
 
