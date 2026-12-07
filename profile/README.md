@@ -35,9 +35,8 @@ direction, not products.
 
 ```mermaid
 flowchart LR
-  A["Your agent<br/>(OpenAI SDK, LangChain,<br/>LlamaIndex, AutoGen, ElizaOS)"] -->|"chat request"| T["Gubernaut Tiller<br/>local proxy, :8000"]
+  A["Your agent<br/>(OpenAI SDK, LangChain,<br/>LlamaIndex, AutoGen, ElizaOS)"] -->|"chat request"| T["Gubernaut Tiller<br/>local proxy, :8000<br/><br/>try 4 of a word-for-word repeat<br/>is stopped here, never sent"]
   T -->|"governed call"| U["The model you already use"]
-  T -. "try 4 stopped here,<br/>never sent" .-> A
   subgraph Keel["Gubernaut Keel: the same decision, in-process"]
     K["@gubernaut/core · gubernaut-core"] --> P["posture: DEFAULT · INHIBIT · REGROUND"]
   end
